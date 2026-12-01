@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a09">
+<title>灵游坊交流群 · 扫码加入</title>
+<meta name="description" content="扫码加入灵游坊微信交流群。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2307c160'/><path d='M20 26h24M20 34h16' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
+<style>
+  :root{
+    --bg:#070a09;
+    --card:rgba(255,255,255,.045);
+    --line:rgba(255,255,255,.09);
+    --text:#f2f5f3;
+    --muted:#8e9c96;
+    --green:#07c160;
+    --green-soft:rgba(7,193,96,.14);
+    --amber:#f5b544;
+    --radius:26px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  /* 背景光晕 + 细网格 */
+  .bg{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(640px 360px at 50% -8%, rgba(7,193,96,.22), transparent 68%),
+      radial-gradient(420px 300px at 100% 100%, rgba(7,193,96,.08), transparent 70%);
+  }
+  .bg::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size:26px 26px;
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 55%);
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.5), transparent 55%);
+  }
+  .wrap{
+    position:relative;z-index:1;
+    width:100%;max-width:480px;margin:0 auto;
+    padding:calc(34px + env(safe-area-inset-top)) 20px calc(30px + env(safe-area-inset-bottom));
+  }
+  .fade{animation:fadeUp .7s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* 顶部 */
+  .hero{text-align:center;margin-bottom:22px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 14px;border-radius:999px;
+    background:var(--green-soft);border:1px solid rgba(7,193,96,.28);
+    color:#4be08e;font-size:12.5px;font-weight:600;letter-spacing:.04em;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(7,193,96,.18);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  h1{
+    margin-top:14px;
+    font-size:clamp(26px,7.2vw,32px);
+    font-weight:800;letter-spacing:-.01em;line-height:1.25;
+  }
+  .hero p{margin-top:8px;color:var(--muted);font-size:14.5px}
+
+  /* 群卡片 */
+  .groups{display:flex;flex-direction:column;gap:16px}
+  .group-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.028));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:0 18px 50px -24px rgba(0,0,0,.9);
+  }
+  .group-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px 14px}
+  .group-name{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;min-width:0}
+  .group-name .tag{
+    font-size:11.5px;font-weight:600;color:#9fe8c0;
+    background:rgba(7,193,96,.14);border:1px solid rgba(7,193,96,.24);
+    padding:2px 8px;border-radius:999px;flex:none;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+  }
+  .badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.open{color:#4be08e;background:rgba(7,193,96,.13);border:1px solid rgba(7,193,96,.26)}
+  .badge.full,.badge.closed{color:#a9b3af;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+
+  .qr-wrap{
+    position:relative;border-radius:20px;overflow:hidden;
+    background:#0e1412;border:1px solid rgba(255,255,255,.07);
+  }
+  .qr-wrap img{display:block;width:100%;height:auto}
+  .qr-wrap.is-disabled img{filter:grayscale(1) brightness(.62);transform:scale(1.02)}
+  .qr-mask{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:4px;
+    background:rgba(6,10,8,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .qr-mask strong{font-size:20px;font-weight:800;letter-spacing:.06em}
+  .qr-mask span{font-size:12.5px;color:#c3ccc8}
+  .remark{margin-top:13px;padding:0 4px;color:#c3ccc8;font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+  .remark::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:8px;flex:none}
+  .expiry{margin-top:6px;padding:0 4px 0 17px;color:var(--muted);font-size:12px}
+
+  /* 分享区 */
+  .share{margin-top:30px}
+  .sec-head{margin-bottom:13px;padding:0 4px}
+  .sec-head h2{font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .sec-head h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--green)}
+  .sec-head p{margin-top:4px;color:var(--muted);font-size:12.5px;padding-left:11px}
+  .share-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;display:flex;gap:16px;align-items:center;
+  }
+  .site-qr{
+    width:132px;flex:none;background:#fff;border-radius:16px;padding:10px;
+    box-shadow:0 10px 30px -14px rgba(0,0,0,.9);
+  }
+  .site-qr img,.site-qr canvas{display:block;width:100%!important;height:auto!important;border-radius:4px}
+  .share-body{flex:1;min-width:0}
+  .share-body .hint{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .url{
+    font-size:12px;color:#d6dfda;background:rgba(0,0,0,.32);
+    border:1px solid rgba(255,255,255,.07);border-radius:10px;
+    padding:8px 10px;word-break:break-all;line-height:1.45;max-height:52px;overflow:hidden;
+  }
+  .actions{display:flex;gap:8px;margin-top:10px}
+  button{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;
+    font-size:13px;font-weight:600;padding:9px 14px;border-radius:10px;
+    transition:transform .15s ease,opacity .15s ease,background .2s ease;
+  }
+  button:active{transform:scale(.96)}
+  .btn-primary{background:var(--green);color:#04150c;flex:1}
+  .btn-ghost{background:rgba(255,255,255,.07);color:#e6ede9;border:1px solid rgba(255,255,255,.09)}
+  .btn-ghost:hover{background:rgba(255,255,255,.11)}
+
+  footer{
+    margin-top:26px;padding:0 6px;color:#6f7d77;font-size:11.5px;
+    text-align:center;line-height:1.7;
+  }
+  footer .sep{display:block;width:36px;height:1px;background:rgba(255,255,255,.1);margin:0 auto 14px}
+
+  @media (max-width:360px){
+    .share-card{flex-direction:column;align-items:stretch}
+    .site-qr{width:150px;margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main class="wrap">
+  <header class="hero fade">
+    <span class="pill"><span class="dot"></span>微信交流群</span>
+    <h1 id="pageTitle">灵游坊交流群</h1>
+    <p id="pageDesc">扫码加入微信群，和同好一起交流</p>
+  </header>
+
+  <section id="groupList" class="groups fade" style="animation-delay:.08s"></section>
+
+  <section class="share fade" style="animation-delay:.16s">
+    <div class="sec-head">
+      <h2>分享给朋友</h2>
+      <p>让对方扫描下方二维码，直接打开本页</p>
+    </div>
+    <div class="share-card">
+      <div id="siteQr" class="site-qr" aria-label="本站二维码"></div>
+      <div class="share-body">
+        <p class="hint">扫码或复制链接分享</p>
+        <div id="siteUrl" class="url"></div>
+        <div class="actions">
+          <button id="copyBtn" class="btn-primary" type="button">复制链接</button>
+          <button id="downloadBtn" class="btn-ghost" type="button">保存二维码</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="fade" style="animation-delay:.24s">
+    <span class="sep"></span>
+    <span id="notice"></span>
+  </footer>
+</main>
+
+<script src="config.js"></script>
+<script src="assets/qrcode.min.js"></script>
+<script>
+(function () {
+  var cfg = window.SITE_CONFIG || {};
+  var statusMap = {
+    open:   { text: "可加入", cls: "open",   maskTitle: "", maskDesc: "" },
+    full:   { text: "已满",   cls: "full",   maskTitle: "已满", maskDesc: "该群人数已达上限" },
+    closed: { text: "已关闭", cls: "closed", maskTitle: "已关闭", maskDesc: "该群暂不开放加入" }
+  };
+
+  /* ---------- 基础信息 ---------- */
+  document.title = (cfg.pageTitle || "扫码加入") + " · 扫码加入";
+  document.getElementById("pageTitle").textContent = cfg.pageTitle || "扫码加入";
+  document.getElementById("pageDesc").textContent = cfg.pageDesc || "";
+  document.getElementById("notice").textContent = cfg.notice || "";
+
+  /* ---------- 群卡片 ---------- */
+  var list = document.getElementById("groupList");
+  (cfg.groups || []).forEach(function (g) {
+    var st = statusMap[g.status] || statusMap.open;
+    var disabled = g.status === "full" || g.status === "closed";
+
+    var card = document.createElement("article");
+    card.className = "group-card";
+
+    var top = document.createElement("div");
+    top.className = "group-top";
+    top.innerHTML =
+      '<div class="group-name">' +
+        '<span>' + esc(g.name) + '</span>' +
+        (g.tag ? '<span class="tag">' + esc(g.tag) + '</span>' : '') +
+      '</div>' +
+      '<span class="badge ' + st.cls + '"><i></i>' + st.text + '</span>';
+    card.appendChild(top);
+
+    var qrWrap = document.createElement("div");
+    qrWrap.className = "qr-wrap" + (disabled ? " is-disabled" : "");
+    if (g.image) {
+      var img = document.createElement("img");
+      img.src = g.image;
+      img.alt = g.name + (g.tag || "") + " 群二维码";
+      img.loading = "lazy";
+      qrWrap.appendChild(img);
+    }
+    if (disabled) {
+      var mask = document.createElement("div");
+      mask.className = "qr-mask";
+      mask.innerHTML = '<strong>' + st.maskTitle + '</strong><span>' + st.maskDesc + '</span>';
+      qrWrap.appendChild(mask);
+    }
+    card.appendChild(qrWrap);
+
+    if (g.remark) {
+      var rk = document.createElement("p");
+      rk.className = "remark";
+      rk.textContent = g.remark;
+      card.appendChild(rk);
+    }
+    if (g.expiry) {
+      var ex = document.createElement("div");
+      ex.className = "expiry";
+      ex.textContent = g.expiry;
+      card.appendChild(ex);
+    }
+    list.appendChild(card);
+  });
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  /* ---------- 本站链接 & 二维码 ---------- */
+  var url = location.origin + location.pathname.replace(/index\.html$/i, "");
+  document.getElementById("siteUrl").textContent = url;
+
+  new QRCode(document.getElementById("siteQr"), {
+    text: url,
+    width: 512,
+    height: 512,
+    colorDark: "#000000",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function () {
+    var done = function () {
+      copyBtn.textContent = "已复制";
+      setTimeout(function () { copyBtn.textContent = "复制链接"; }, 1600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { alert("请手动复制：" + url); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 保存二维码 */
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    var box = document.getElementById("siteQr");
+    var canvas = box.querySelector("canvas");
+    var img = box.querySelector("img");
+    var href = canvas ? canvas.toDataURL("image/png") : (img ? img.src : "");
+    if (!href) return;
+    var a = document.createElement("a");
+    a.href = href;
+    a.download = "群页面二维码.png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+})();
+</script>
+</body>
+</html>
