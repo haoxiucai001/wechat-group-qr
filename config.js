@@ -7,12 +7,12 @@
  * 3. 新增群：在 groups 数组里复制一段，改 name / tag / status / image。
  * ============================================================ */
 window.SITE_CONFIG = {
-  pageTitle: "灵游坊交流群",
-  pageDesc: "扫码加入微信群，和同好一起交流",
+  pageTitle: "丧尸围城交流群",
+  pageDesc: "扫码加入丧尸围城微信群，和同好一起交流",
 
   groups: [
     {
-      name: "灵游坊交流",
+      name: "丧尸围城",
       tag: "1群",
       status: "open", // open = 可加入 | full = 已满 | closed = 已关闭
       remark: "长按二维码识别，或截图后用微信「扫一扫」",
@@ -22,7 +22,7 @@ window.SITE_CONFIG = {
 
     // 示例：群满后这样写（把上面那张的 status 改掉即可）
     // {
-    //   name: "灵游坊交流",
+    //   name: "丧尸围城",
     //   tag: "3群",
     //   status: "full",
     //   remark: "3群已满，请扫码加入其他群",
