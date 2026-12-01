@@ -111,22 +111,45 @@
 
   /* 社交账号 */
   .social{margin-top:30px}
-  .socials{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .socials{display:flex;flex-direction:column;gap:14px}
   .social-card{
-    display:flex;flex-direction:column;gap:10px;
-    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;
+    display:flex;flex-direction:column;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;
   }
+  .social-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .platform{
-    align-self:flex-start;font-size:11.5px;font-weight:700;
+    flex:none;font-size:11.5px;font-weight:700;
     padding:3px 10px;border-radius:999px;letter-spacing:.03em;
   }
   .platform.douyin{color:#69e9ff;background:rgba(37,244,238,.1);border:1px solid rgba(37,244,238,.24)}
   .platform.xhs{color:#ff8496;background:rgba(255,36,66,.12);border:1px solid rgba(255,36,66,.26)}
-  .social-qr{background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .social-acc{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0}
+  .social-acc .name{font-size:14px;font-weight:700}
+  .social-acc .id{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .social-qr{
+    width:100%;max-width:300px;margin:0 auto;
+    background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+  }
   .social-qr img{display:block;width:100%;height:auto}
-  .social-meta{padding:0 2px;margin-top:auto}
-  .social-meta .acc{font-size:13.5px;font-weight:700}
-  .social-meta .id{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+  .btn-app{
+    width:100%;background:var(--green);color:#04150c;
+    font-size:14px;font-weight:700;padding:12px;border-radius:12px;
+  }
+  .social-tip{text-align:center;font-size:11.5px;color:#6f7d77;margin-top:-6px}
+
+  /* 轻提示 */
+  .toast{
+    position:fixed;left:50%;z-index:50;max-width:88%;
+    bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,12px);
+    padding:10px 16px;border-radius:12px;
+    background:rgba(20,28,24,.96);border:1px solid rgba(255,255,255,.1);
+    color:#e8efeb;font-size:12.5px;text-align:center;line-height:1.5;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
   /* 分享区 */
   .share{margin-top:30px}
@@ -216,6 +239,8 @@
   </footer>
 </main>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script src="config.js"></script>
 <script src="assets/qrcode.min.js"></script>
 <script>
@@ -290,10 +315,22 @@
     var card = document.createElement("article");
     card.className = "social-card";
 
+    var head = document.createElement("div");
+    head.className = "social-head";
+
     var platform = document.createElement("span");
     platform.className = "platform " + (/抖音/.test(s.platform) ? "douyin" : "xhs");
     platform.textContent = s.platform;
-    card.appendChild(platform);
+
+    var acc = document.createElement("div");
+    acc.className = "social-acc";
+    acc.innerHTML =
+      '<span class="name">' + esc(s.account) + '</span>' +
+      '<span class="id">' + esc(s.accountId) + '</span>';
+
+    head.appendChild(platform);
+    head.appendChild(acc);
+    card.appendChild(head);
 
     var qrBox = document.createElement("div");
     qrBox.className = "social-qr";
@@ -304,15 +341,55 @@
     qrBox.appendChild(img);
     card.appendChild(qrBox);
 
-    var meta = document.createElement("div");
-    meta.className = "social-meta";
-    meta.innerHTML =
-      '<div class="acc">' + esc(s.account) + '</div>' +
-      '<div class="id">' + esc(s.accountId) + '</div>';
-    card.appendChild(meta);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-app";
+    btn.textContent = "打开" + s.platform;
+    btn.addEventListener("click", function () {
+      openApp(s.scheme, s.platform);
+    });
+    card.appendChild(btn);
+
+    var tip = document.createElement("p");
+    tip.className = "social-tip";
+    tip.textContent = "长按二维码可保存到相册";
+    card.appendChild(tip);
 
     socialList.appendChild(card);
   });
+
+  /* ---------- 打开 App ---------- */
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2600);
+  }
+
+  function openApp(scheme, name) {
+    if (!scheme) {
+      toast("请长按二维码保存后，用" + name + "扫一扫");
+      return;
+    }
+    var left = false;
+    var onHide = function () { left = true; };
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onHide);
+
+    try { location.href = scheme; } catch (e) {}
+
+    setTimeout(function () {
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onHide);
+      if (!left && !document.hidden) {
+        toast("未检测到" + name + "，请长按二维码保存后到 App 内扫一扫");
+      }
+    }, 1600);
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {

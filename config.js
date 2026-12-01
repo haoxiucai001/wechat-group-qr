@@ -32,18 +32,21 @@ window.SITE_CONFIG = {
   ],
 
   // 社交账号二维码（抖音 / 小红书），同样只需替换 assets 里的图片
+  // scheme 是「打开 App」按钮使用的应用协议，一般无需修改
   socials: [
     {
       platform: "抖音",
       account: "@坤哥",
       accountId: "抖音号 1994721636",
-      image: "assets/douyin-qr.jpg"
+      image: "assets/douyin-qr.jpg",
+      scheme: "snssdk1128://"
     },
     {
       platform: "小红书",
       account: "坤哥",
       accountId: "小红书号 294671013",
-      image: "assets/xiaohongshu-qr.jpg"
+      image: "assets/xiaohongshu-qr.jpg",
+      scheme: "xhsdiscover://"
     }
   ],
 
