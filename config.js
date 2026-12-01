@@ -31,5 +31,21 @@ window.SITE_CONFIG = {
     // }
   ],
 
+  // 社交账号二维码（抖音 / 小红书），同样只需替换 assets 里的图片
+  socials: [
+    {
+      platform: "抖音",
+      account: "@坤哥",
+      accountId: "抖音号 1994721636",
+      image: "assets/douyin-qr.jpg"
+    },
+    {
+      platform: "小红书",
+      account: "坤哥",
+      accountId: "小红书号 294671013",
+      image: "assets/xiaohongshu-qr.jpg"
+    }
+  ],
+
   notice: "群二维码 7 天内有效。如提示「该群已满」或二维码失效，请等待页面更新后再扫。"
 };

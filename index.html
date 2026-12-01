@@ -109,6 +109,25 @@
   .remark::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);margin-top:8px;flex:none}
   .expiry{margin-top:6px;padding:0 4px 0 17px;color:var(--muted);font-size:12px}
 
+  /* 社交账号 */
+  .social{margin-top:30px}
+  .socials{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .social-card{
+    display:flex;flex-direction:column;gap:10px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;
+  }
+  .platform{
+    align-self:flex-start;font-size:11.5px;font-weight:700;
+    padding:3px 10px;border-radius:999px;letter-spacing:.03em;
+  }
+  .platform.douyin{color:#69e9ff;background:rgba(37,244,238,.1);border:1px solid rgba(37,244,238,.24)}
+  .platform.xhs{color:#ff8496;background:rgba(255,36,66,.12);border:1px solid rgba(255,36,66,.26)}
+  .social-qr{background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .social-qr img{display:block;width:100%;height:auto}
+  .social-meta{padding:0 2px}
+  .social-meta .acc{font-size:13.5px;font-weight:700}
+  .social-meta .id{font-size:11.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+
   /* 分享区 */
   .share{margin-top:30px}
   .sec-head{margin-bottom:13px;padding:0 4px}
@@ -165,7 +184,15 @@
 
   <section id="groupList" class="groups fade" style="animation-delay:.08s"></section>
 
-  <section class="share fade" style="animation-delay:.16s">
+  <section class="social fade" style="animation-delay:.14s">
+    <div class="sec-head">
+      <h2>关注我</h2>
+      <p>抖音 / 小红书，扫码关注</p>
+    </div>
+    <div id="socialList" class="socials"></div>
+  </section>
+
+  <section class="share fade" style="animation-delay:.2s">
     <div class="sec-head">
       <h2>分享给朋友</h2>
       <p>让对方扫描下方二维码，直接打开本页</p>
@@ -183,7 +210,7 @@
     </div>
   </section>
 
-  <footer class="fade" style="animation-delay:.24s">
+  <footer class="fade" style="animation-delay:.28s">
     <span class="sep"></span>
     <span id="notice"></span>
   </footer>
@@ -255,6 +282,36 @@
       card.appendChild(ex);
     }
     list.appendChild(card);
+  });
+
+  /* ---------- 社交账号卡片 ---------- */
+  var socialList = document.getElementById("socialList");
+  (cfg.socials || []).forEach(function (s) {
+    var card = document.createElement("article");
+    card.className = "social-card";
+
+    var platform = document.createElement("span");
+    platform.className = "platform " + (/抖音/.test(s.platform) ? "douyin" : "xhs");
+    platform.textContent = s.platform;
+    card.appendChild(platform);
+
+    var qrBox = document.createElement("div");
+    qrBox.className = "social-qr";
+    var img = document.createElement("img");
+    img.src = s.image;
+    img.alt = s.platform + " " + (s.account || "") + " 二维码";
+    img.loading = "lazy";
+    qrBox.appendChild(img);
+    card.appendChild(qrBox);
+
+    var meta = document.createElement("div");
+    meta.className = "social-meta";
+    meta.innerHTML =
+      '<div class="acc">' + esc(s.account) + '</div>' +
+      '<div class="id">' + esc(s.accountId) + '</div>';
+    card.appendChild(meta);
+
+    socialList.appendChild(card);
   });
 
   function esc(s) {
